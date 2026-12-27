@@ -1,0 +1,49 @@
+# --- Vivado generated files ---
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+*.dcp
+*.wdb
+*.pb
+.Xil/
+vivado*.jou
+vivado*.log
+webtalk*
+
+# --- Vitis / Eclipse workspace generated files ---
+.metadata/
+RemoteSystemsTempFiles/
+_ide/
+Debug/
+Release/
+*.o
+*.d
+*.map
+*.size
+*.elf.size
+*.bak
+export/
+
+# Keep prebuilt outputs explicitly
+!prebuilt/*.bit
+!prebuilt/*.xsa
+!prebuilt/*.ltx
+!prebuilt/*.elf
+
+# Keep driver Makefile & core IP files
+!ip_repo/**/*.c
+!ip_repo/**/*.h
+!ip_repo/**/Makefile
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
