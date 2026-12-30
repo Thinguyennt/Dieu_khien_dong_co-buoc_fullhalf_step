@@ -5,7 +5,7 @@
 > **Phần cứng & Phần mềm:** Digilent Arty A7-35T (`xc7a35ticsg324-1L`) | Vivado & Vitis 2022.2 | Module ULN2003A (`2PH124959A`) | Động cơ bước 28BYJ-48 12V DC  
 > **Giao tiếp & Địa chỉ nền:** MicroBlaze + AXI4-Lite (`0x44A00000`) | UART `9600` baud (`8-N-1`)
 
-Dự án thiết kế lõi IP tùy chỉnh **`stepper_ip`** (`stepper_ip_v1_0`) chuẩn giao tiếp **AXI4-Lite Slave** bằng ngôn ngữ **VHDL**, tích hợp vào hệ thống vi xử lý mềm **MicroBlaze** trên kit **Digilent Arty A7-35T** (xung nhịp hệ thống **100 MHz**). Hệ thống điều khiển động cơ bước **28BYJ-48 12V DC** qua mạch đệm **ULN2003A** bằng 4 chân **Pmod JA** (`G13`, `B11`, `A11`, `D12` — chuẩn `LVCMOS33`), hỗ trợ cả 2 chế độ **Full-step** (`mode=0`) và **Half-step** (`mode=1`), đảo chiều, điều chỉnh tốc độ, chạy hữu hạn theo số bước hoặc chạy liên tục, đồng thời cung cấp menu kiểm thử **10 kịch bản (TC1–TC10)** qua **UART** trên Vitis.
+Dự án thiết kế lõi IP tùy chỉnh **`stepper_ip`** (`stepper_ip_v1_0`) chuẩn giao tiếp **AXI4-Lite Slave** bằng ngôn ngữ **VHDL**, tích hợp vào hệ thống vi xử lý mềm **MicroBlaze** trên kit **Digilent Arty A7-35T** (xung nhịp hệ thống **100 MHz**). Hệ thống điều khiển động cơ bước **28BYJ-48 12V DC** qua mạch đệm **ULN2003A** bằng 4 chân **Pmod JA** (`G13`, `B11`, `A11`, `D12` — chuẩn `LVCMOS33`), hỗ trợ cả 2 chế độ **Full-step** (`mode=0`) và **Half-step** (`mode=1`), đảo chiều, điều chỉnh tốc độ (có ngưỡng bảo vệ `safe_div >= 50000`), chạy hữu hạn theo số bước hoặc chạy liên tục, đồng thời cung cấp menu kiểm thử **10 kịch bản (TC1–TC10)** qua **UART** trên Vitis.
 
 ---
 
@@ -14,17 +14,17 @@ Dự án thiết kế lõi IP tùy chỉnh **`stepper_ip`** (`stepper_ip_v1_0`) 
 ```text
 Dieu_khien_dong_co-buoc_fullhalf_step/
 ├── constraints/        # File ràng buộc chân .xdc (Pmod JA: G13, B11, A11, D12 - LVCMOS33)
-├── docs/               # Báo cáo PDF và thư mục docs/images/ chứa ảnh minh họa README
+├── docs/               # Thư mục docs/images/ chứa ảnh minh họa README (báo cáo PDF sẽ cập nhật sau)
 ├── ip_repo/            # Custom AXI4-Lite IP stepper_ip_v1_0 (VHDL, xgui, component.xml, driver Makefile đã vá)
 ├── prebuilt/           # Bản dựng sẵn: stepper_ip_design_wrapper.bit, .xsa và stepper_application.elf
 ├── scripts/            # Script Tcl xuất Block Design (stepper_ip_design.tcl)
-├── sim/                # Testbench mô phỏng VHDL (Vivado XSim)
+├── sim/                # Testbench mô phỏng VHDL (tb_stepper_ip.vhd — Vivado XSim)
 ├── sw/                 # Mã nguồn phần mềm C trên Vitis (stepper_application/src/test_10TH_stepper.c, lscript.ld)
 ├── .gitignore          # Lọc file tạm/log sinh tự động của Vivado và Vitis
 └── README.md           # Tài liệu giới thiệu, đấu nối và kết quả thực nghiệm
 ```
 
-* Tài liệu báo cáo PDF được đặt trong thư mục `docs/`.
+* Báo cáo PDF chi tiết sẽ được bổ sung vào thư mục `docs/` sau.
 * Mã nguồn chính phía MicroBlaze là `sw/stepper_application/src/test_10TH_stepper.c` (đã loại bỏ file test phụ để tránh trùng hàm `main()`).
 
 ---
@@ -35,22 +35,28 @@ Dieu_khien_dong_co-buoc_fullhalf_step/
 
 Luồng điều khiển tổng thể: **PC (UART `9600` baud) ↔ AXI UART Lite ↔ MicroBlaze ↔ AXI Interconnect ↔ `stepper_ip_0` (`S00_AXI`) ↔ Pmod JA (`Pin 1–4`) ↔ ULN2003A ↔ 28BYJ-48**.
 
-![Sơ đồ Block Design Vivado](docs/images/block_design.png)
+![Sơ đồ Block Design Vivado](docs/images/block_design.jpg)
+
+### Bản đồ địa chỉ (`Address Editor`)
+
+![Bản đồ địa chỉ AXI4-Lite trên Vivado](docs/images/address_editor.jpg)
 
 ### Bản đồ thanh ghi `stepper_ip` (`BASEADDR = 0x44A00000`)
 
 | Offset | Tên thanh ghi | Quyền | Trường bit & chức năng |
 | :--- | :--- | :--- | :--- |
 | `0x00` | `REG_CTRL` | R/W | Điều khiển lõi: `en` (bit 0), `dir` (bit 1), `mode` (bit 2: `0` = Full-step, `1` = Half-step), `cont` (bit 3: chạy liên tục) |
-| `0x04` | `REG_SPEED` | R/W | `speed_div` — bộ chia tần từ xung nhịp hệ thống `100 MHz` (`f_step = 100 MHz / speed_div`) |
+| `0x04` | `REG_SPEED` | R/W | `speed_div` — bộ chia tần từ xung nhịp hệ thống `100 MHz` (`f_step = 100 MHz / safe_div`, lõi tự kẹp tối thiểu `safe_div = 50000`) |
 | `0x08` | `REG_STEPS` | R/W | `target_steps` — số bước mục tiêu ở chế độ quay hữu hạn (`cont=0`) |
 | `0x0C` | `REG_STATUS` | R | `busy`, `done` và bộ đếm bước hiện tại `step_cnt` (bit `31..16`) |
 
 Bảng quy đổi tham khảo `speed_div` (clock `100 MHz`):
 
-| Tần số bước | `5 Hz` (TC2) | `100 Hz` | `200 Hz` | `500 Hz` | `1000 Hz` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `speed_div` | `20000000` | `1000000` | `500000` | `200000` | `100000` |
+| Tần số bước | `5 Hz` (TC2) | `100 Hz` | `200 Hz` | `500 Hz` | `1000 Hz` | `2000 Hz` (trần an toàn) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `speed_div` | `20000000` | `1000000` | `500000` | `200000` | `100000` | `50000` |
+
+> **Ghi chú:** Trong `stepper_core.vhd`, mọi giá trị `speed_div < 50000` đều bị tự động ép lên `safe_div = 50000` (`500 µs/bước`, tối đa `2000 Hz`) để tránh phát xung quá nhanh gây trượt bước. Khi `en = 0`, `resetn = 0` hoặc hoàn thành đủ `target_steps` (`cont = 0`), `step_out[3:0]` tự động ngắt về `0000` để chống nóng cuộn dây động cơ.
 
 ---
 
@@ -75,7 +81,7 @@ Sử dụng **5 chân hàng trên của cổng Pmod JA** trên Arty A7-35T (nhì
 * Cấp nguồn cáp micro-USB (`J10`) nạp bitstream trước, sau đó mới bật nguồn ngoài `12V DC` và kiểm tra nhiệt độ IC `ULN2003A`.
 * Kiểm tra đúng điện áp tem trên vỏ động cơ 28BYJ-48 (`12V DC` dùng nguồn `12V`, không cấp `12V` cho bản `5V`).
 
-![Ảnh đấu nối phần cứng Arty A7-35T - ULN2003A - 28BYJ-48](docs/images/hardware_wiring.jpg)
+![Ảnh đấu nối phần cứng Arty A7-35T - ULN2003A - 28BYJ-48](docs/images/hardware_setup.jpg)
 
 ---
 
@@ -83,15 +89,27 @@ Sử dụng **5 chân hàng trên của cổng Pmod JA** trên Arty A7-35T (nhì
 
 ### Mô phỏng chức năng (`Vivado XSim`)
 
-Kiểm chứng dạng sóng chuỗi xung 4 pha ở hai chế độ Full-step và Half-step, đảo chiều, tín hiệu `busy`/`done` và bộ đếm `step_cnt`.
+Testbench `sim/tb_stepper_ip.vhd` kiểm chứng trực tiếp lõi `stepper_ip_v1_0` qua giao tiếp AXI4-Lite với 6 nhóm kịch bản (đọc/ghi thanh ghi, Full-step CW + `safe_div`, Half-step CCW, chạy liên tục `cont=1`, dừng giữa chừng `Abort`, biên `target_steps=0`). Toàn cảnh mô phỏng kéo dài **`10.85 ms`**:
 
-![Dạng sóng mô phỏng Vivado XSim](docs/images/sim_waveform.png)
+![Toàn cảnh dạng sóng mô phỏng Vivado XSim](docs/images/sim_waveform.jpg)
+
+* **Chi tiết Full-step thuận (`test_case = 2`, vùng `0 → 2000 µs`):** Chuỗi pha đúng thứ tự `0011 → 0110 → 1100 → 1001`. Dù ghi `cmd_speed_div = 10`, mỗi bước vẫn giữ đúng `500 µs`, xác nhận bộ chặn dưới `safe_div = 50000` hoạt động chính xác:
+
+![Chi tiết 4 pha Full-step và kiểm chứng safe_div](docs/images/sim_fullstep_zoom.jpg)
+
+* **Chi tiết Half-step đảo chiều (`test_case = 3`, vùng `2000 → 6000 µs`):** Phát đủ 8 trạng thái `0011 → 0001 → 1001 → 1000 → 1100 → 0100 → 0110 → 0010` (`cmd_dir = 1`, `cmd_mode = 1`, `cmd_speed_div = 50000`):
+
+![Chi tiết 8 pha Half-step đảo chiều](docs/images/sim_halfstep_zoom.jpg)
 
 ### Tài nguyên sử dụng & Định thời (`Implementation`)
 
-Kết quả tổng hợp `Utilization` (LUT, FF, BRAM) và `Timing Summary` (WNS, WHS) sau bước Implementation trên `xc7a35ticsg324-1L`:
+Kết quả sau bước Implementation trên `xc7a35ticsg324-1L`:
 
-![Báo cáo Utilization và Timing Summary](docs/images/utilization_timing.png)
+![Báo cáo tài nguyên sử dụng (Utilization)](docs/images/utilization.jpg)
+
+Kết quả **Timing Summary** đạt toàn bộ ràng buộc thời gian ở xung nhịp `100 MHz` (`WNS = 0.885 ns`, `TNS = 0.000 ns`, `WHS = 0.028 ns`, `THS = 0.000 ns`, `WPWS = 3.000 ns`, `0` endpoint lỗi):
+
+![Báo cáo Timing Summary sau Implementation](docs/images/timing_summary.jpg)
 
 ---
 
@@ -112,7 +130,7 @@ Chương trình `test_10TH_stepper.c` giao tiếp qua **Vitis Serial Terminal** 
 | `9` | **TC9** | Trường hợp biên (`steps=0` khi `cont=0`, reset `done` giữa 2 lần chạy) | Xử lý an toàn biên `0`, xóa cờ `done`/`step_cnt` khi chạy mới | Đang cập nhật |
 | `0` | **TC10** | Độ bền 5 chu kỳ thuận–ngược (`2048` bước, `~333 Hz`) | Hoàn thành ổn định, nhiệt độ motor và `ULN2003A` bình thường | Đang cập nhật |
 
-![Log thực nghiệm trên Vitis Serial Terminal](docs/images/vitis_tc1_tc10_log.png)
+![Log thực nghiệm trên Vitis Serial Terminal](docs/images/uart_terminal_tc.jpg)
 
 ---
 
