@@ -218,6 +218,4 @@ https://github.com/user-attachments/assets/7a770462-f3d8-4065-ab76-760b8091d9db
   LIBSOURCES=$(wildcard *.c)
   OUTS = $(wildcard *.o)
   ```
-* **Đèn `D1`–`D4` nháy bình thường nhưng động cơ đứng im hoặc chỉ rung:** Kiểm tra nguồn ngoài `12V DC` đã bật chưa, dây mass chung vào `Pmod JA Pin 5`, chốt jumper `ON/OFF` (`<->`) đã cắm khít chưa; nếu phần cứng ổn thì hạ tần số bước (tăng `speed_div`) hoặc kiểm tra thứ tự kích pha trong VHDL.
-* **Không hiện menu trên Serial Terminal:** Đảm bảo chỉ mở một phần mềm terminal duy nhất cho cổng `COM`, đúng tốc độ `9600` baud; nếu dùng **Debug As** trên Vitis cần nhấn nút **Resume**.
 * **Sai số góc nhỏ sau nhiều vòng quay:** Tỉ số truyền thực tế của hộp số động cơ bước 28BYJ-48 không tròn đúng `1:64`, nên khi quay liên tục nhiều vòng sẽ xuất hiện độ lệch góc nhỏ so với giá trị lý thuyết `2048`/`4096` bước.
