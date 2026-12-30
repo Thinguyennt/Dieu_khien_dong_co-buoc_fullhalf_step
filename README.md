@@ -117,18 +117,56 @@ Kết quả **Timing Summary** đạt toàn bộ ràng buộc thời gian ở xu
 
 Chương trình `test_10TH_stepper.c` giao tiếp qua **Vitis Serial Terminal** / **Tera Term** ở cổng `COM` tương ứng (trên máy phát triển: `COM12`), baud rate **`9600`**. Các phím lệnh hỗ trợ: `1`–`0` (chạy TC1–TC10), `s` (đọc thanh ghi `STATUS` hiện tại), `x` (dừng khẩn cấp `CTRL = 0`), `m` (hiện lại menu).
 
-| Phím | Kịch bản | Mục tiêu & tham số chính | Tiêu chí kiểm tra | Kết quả thực tế |
-| :---: | :--- | :--- | :--- | :--- |
-| `1` | **TC1** | Đọc/ghi thanh ghi AXI4-Lite khi `en=0` (`0x0000000e`, `0x0001e240`, `0x00000400`) | Giá trị đọc lại khớp giá trị đã ghi | Đang cập nhật |
-| `2` | **TC2** | Xuất chuỗi xung LED `5 Hz` (`mode=0` vs `mode=1`) | 4 LED `D1`–`D4` nháy đúng chuỗi Full-step / Half-step | Đang cập nhật |
-| `3` | **TC3** | Kiểm tra góc quay `mode=0` (`512` / `1024` / `2048` bước) | Tương ứng `90°` / `180°` / `360°`, `done=1`, khớp `step_cnt` | Đang cập nhật |
-| `4` | **TC4** | Kiểm tra góc quay `mode=1` (`1024` / `2048` / `4096` bước) | Tương ứng `90°` / `180°` / `360°`, `done=1`, khớp `step_cnt` | Đang cập nhật |
-| `5` | **TC5** | Đảo chiều (`dir=0` rồi `dir=1`, `2048` bước) | Trục động cơ quay ngược lại và trở về vạch `0°` | Đang cập nhật |
-| `6` | **TC6** | Quét tốc độ (`100` / `200` / `500` / `1000 Hz`) | So sánh thời gian quay và xác định ngưỡng mất bước | Đang cập nhật |
-| `7` | **TC7** | Chạy liên tục (`cont=1`, đặt `target_steps=100`) | `step_cnt` vượt quá `100` bước cho tới khi nhấn phím dừng | Đang cập nhật |
-| `8` | **TC8** | Dừng giữa chừng (abort khi đang chạy `4096` bước) | Ngắt `en=0` sau 2 giây, động cơ dừng ngay | Đang cập nhật |
-| `9` | **TC9** | Trường hợp biên (`steps=0` khi `cont=0`, reset `done` giữa 2 lần chạy) | Xử lý an toàn biên `0`, xóa cờ `done`/`step_cnt` khi chạy mới | Đang cập nhật |
-| `0` | **TC10** | Độ bền 5 chu kỳ thuận–ngược (`2048` bước, `~333 Hz`) | Hoàn thành ổn định, nhiệt độ motor và `ULN2003A` bình thường | Đang cập nhật |
+### Video minh chứng thực nghiệm (TC1–TC10)
+
+* **TC1 — Đọc/ghi thanh ghi AXI4-Lite:** Kiểm tra đọc/ghi các thanh ghi cấu hình khi `en = 0`.
+
+
+
+https://github.com/user-attachments/assets/659b96ae-05ab-4b3b-a3d2-6871c3021e76
+
+
+
+* **TC2 — Chuỗi xung LED 5 Hz (`mode=0` vs `mode=1`):** Quan sát thứ tự nháy 4 LED trên module ULN2003A ở chế độ Full-step và Half-step.
+
+
+
+https://github.com/user-attachments/assets/3896331b-42da-4800-b764-025dfc7faaa8
+
+
+
+* **TC3 — Góc quay `mode=0` (`512` / `1024` / `2048` bước):** Kiểm chứng góc quay Full-step, `done = 1` và `step_cnt` khớp số bước mục tiêu.
+
+[Kéo thả TC03_goc_mode0.mp4 vào đúng dòng này]
+
+* **TC4 — Góc quay `mode=1` (`1024` / `2048` / `4096` bước):** Kiểm chứng góc quay Half-step tương ứng `90°` / `180°` / `360°`.
+
+[Kéo thả TC04_goc_mode1.mp4 vào đúng dòng này]
+
+* **TC5 — Đảo chiều & quay về vạch 0:** Quay thuận rồi đảo chiều ngược lại trở về vị trí ban đầu.
+
+[Kéo thả TC05_dao_chieu.mp4 vào đúng dòng này]
+
+* **TC6 — Quét tốc độ (`100` / `200` / `500` / `1000 Hz`):** So sánh tốc độ quay theo `speed_div` và khả năng bám bước.
+
+[Kéo thả TC06_quet_toc_do.mp4 vào đúng dòng này]
+
+* **TC7 — Chạy liên tục (`cont=1`):** Động cơ quay vượt mốc `target_steps` cho tới khi người dùng ra lệnh dừng.
+
+[Kéo thả TC07_chay_lien_tuc.mp4 vào đúng dòng này]
+
+* **TC8 — Dừng giữa chừng (`abort`):** Ngắt `en = 0` khi động cơ đang chạy, kiểm chứng động cơ dừng và ngắt cuộn dây tức thời.
+
+[Kéo thả TC08_dung_giua_chung.mp4 vào đúng dòng này]
+
+* **TC9 — Trường hợp biên (`steps=0`, reset `done`):** Kiểm tra xử lý biên `target_steps = 0` và xóa cờ giữa hai lần chạy.
+
+[Kéo thả TC09_truong_hop_bien.mp4 vào đúng dòng này]
+
+* **TC10 — Độ bền 5 chu kỳ thuận–ngược:** Kiểm tra hoạt động ổn định liên tiếp qua 5 chu kỳ đảo chiều.
+
+[Kéo thả TC10_do_ben_5_chu_ky.mp4 vào đúng dòng này]
+
 
 ![Log thực nghiệm trên Vitis Serial Terminal](docs/images/uart_terminal_tc.jpg)
 
