@@ -208,26 +208,7 @@ https://github.com/user-attachments/assets/7a770462-f3d8-4065-ab76-760b8091d9db
 
 ---
 
-## 6. Hướng dẫn nạp nhanh & Build lại từ mã nguồn
 
-### Cách 1: Nạp nhanh từ bản dựng sẵn (`prebuilt/`)
-
-1. Đấu nối phần cứng theo **Mục 3** (tạm tắt nguồn `12V DC`), cắm cáp micro-USB vào cổng **`J10`** trên Arty A7-35T.
-2. Mở **Vitis 2022.2** → nạp `prebuilt/stepper_ip_design_wrapper.bit` (qua **Xilinx → Program Device**) và chạy `prebuilt/stepper_application.elf` trên `microblaze_0`.
-3. Mở **Vitis Serial Terminal** hoặc **Tera Term** ở tốc độ **`9600` baud** (`8-N-1`), chọn phím `1` (`TC1`) trước rồi bật nguồn `12V DC` để chạy `TC2`–`TC10`.
-
-### Cách 2: Dựng lại toàn bộ từ mã nguồn (Vivado & Vitis 2022.2)
-
-1. Tạo project Vivado mới (chọn chip `xc7a35ticsg324-1L`, **không** đặt trong đường dẫn chứa tiếng Việt có dấu hoặc khoảng trắng).
-2. Vào **Tools → Settings → IP → Repository** và trỏ tới thư mục `ip_repo/`.
-3. Mở **Tcl Console** và chạy script dựng Block Design:
-   ```tcl
-   source "<duong_dan_toi_repo>/scripts/stepper_ip_design.tcl"
-   ```
-4. Thêm file ràng buộc trong `constraints/`, tạo HDL Wrapper, chạy **Generate Bitstream** và xuất **File → Export → Export Hardware...** (tích chọn **Include bitstream**) ra file `.xsa`.
-5. Mở **Vitis 2022.2**, tạo platform `stepper_platform` từ file `.xsa` vừa xuất, tạo ứng dụng `stepper_application` (`Empty Application (C)`), import `sw/stepper_application/src/test_10TH_stepper.c` và `lscript.ld`, sau đó **Build Project** và **Run As → Launch Hardware**.
-
----
 
 ## 7. Xử lý lỗi kỹ thuật (Troubleshooting)
 
