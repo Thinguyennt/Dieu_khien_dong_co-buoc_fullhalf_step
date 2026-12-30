@@ -24,7 +24,7 @@ Dieu_khien_dong_co-buoc_fullhalf_step/
 └── README.md           # Tài liệu giới thiệu, đấu nối và kết quả thực nghiệm
 ```
 
-* **Báo cáo chi tiết:** [Mở báo cáo PDF](docs/Dieu_khien_dong_co-buoc_fullhalf_step.pdf) | [Mã nguồn LaTeX (`.zip`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip)
+* **Báo cáo chi tiết:** [Mở báo cáo PDF](docs/Dieu_khien_dong_co_buoc_fullhalf_step.pdf) | [Mã nguồn LaTeX (`.zip`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip)
 * Mã nguồn chính phía MicroBlaze là `sw/stepper_application/src/test_10TH_stepper.c` (đã loại bỏ file test phụ để tránh trùng hàm `main()`).
 
 ---
