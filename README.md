@@ -137,35 +137,71 @@ https://github.com/user-attachments/assets/3896331b-42da-4800-b764-025dfc7faaa8
 
 * **TC3 — Góc quay `mode=0` (`512` / `1024` / `2048` bước):** Kiểm chứng góc quay Full-step, `done = 1` và `step_cnt` khớp số bước mục tiêu.
 
-[Kéo thả TC03_goc_mode0.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/46a9068a-25e8-4354-8983-bb3b02037984
+
+
 
 * **TC4 — Góc quay `mode=1` (`1024` / `2048` / `4096` bước):** Kiểm chứng góc quay Half-step tương ứng `90°` / `180°` / `360°`.
 
-[Kéo thả TC04_goc_mode1.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/1ee7eabb-9917-4b7c-a610-1daf1f3ac8eb
+
+
 
 * **TC5 — Đảo chiều & quay về vạch 0:** Quay thuận rồi đảo chiều ngược lại trở về vị trí ban đầu.
 
-[Kéo thả TC05_dao_chieu.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/2c8812b7-5d49-41dc-8fe2-57c627fc0609
+
+
 
 * **TC6 — Quét tốc độ (`100` / `200` / `500` / `1000 Hz`):** So sánh tốc độ quay theo `speed_div` và khả năng bám bước.
 
-[Kéo thả TC06_quet_toc_do.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/95745736-7716-400c-821c-1940cdaf06af
+
+
 
 * **TC7 — Chạy liên tục (`cont=1`):** Động cơ quay vượt mốc `target_steps` cho tới khi người dùng ra lệnh dừng.
 
-[Kéo thả TC07_chay_lien_tuc.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/067d4f93-491d-4f60-9578-9cc481f01741
+
+
 
 * **TC8 — Dừng giữa chừng (`abort`):** Ngắt `en = 0` khi động cơ đang chạy, kiểm chứng động cơ dừng và ngắt cuộn dây tức thời.
 
-[Kéo thả TC08_dung_giua_chung.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/f04352e5-5b5b-43d4-bdac-6f3a2c451d60
+
+
 
 * **TC9 — Trường hợp biên (`steps=0`, reset `done`):** Kiểm tra xử lý biên `target_steps = 0` và xóa cờ giữa hai lần chạy.
 
-[Kéo thả TC09_truong_hop_bien.mp4 vào đúng dòng này]
+
+
+https://github.com/user-attachments/assets/fc6c48a7-ac08-4ccf-9dbc-db4c7e31d510
+
+
 
 * **TC10 — Độ bền 5 chu kỳ thuận–ngược:** Kiểm tra hoạt động ổn định liên tiếp qua 5 chu kỳ đảo chiều.
 
-[Kéo thả TC10_do_ben_5_chu_ky.mp4 vào đúng dòng này]
+
+
+
+
+
+https://github.com/user-attachments/assets/7a770462-f3d8-4065-ab76-760b8091d9db
+
+
+
 
 
 ![Log thực nghiệm trên Vitis Serial Terminal](docs/images/uart_terminal_tc.jpg)
