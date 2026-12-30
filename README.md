@@ -14,7 +14,7 @@ Dự án thiết kế lõi IP tùy chỉnh **`stepper_ip`** (`stepper_ip_v1_0`) 
 ```text
 Dieu_khien_dong_co-buoc_fullhalf_step/
 ├── constraints/        # File ràng buộc chân .xdc (Pmod JA: G13, B11, A11, D12 - LVCMOS33)
-├── docs/               # Thư mục docs/images/ chứa ảnh minh họa README (báo cáo PDF sẽ cập nhật sau)
+├── docs/               # Báo cáo PDF, mã nguồn LaTeX (.zip) và ảnh minh họa README (docs/images/)
 ├── ip_repo/            # Custom AXI4-Lite IP stepper_ip_v1_0 (VHDL, xgui, component.xml, driver Makefile đã vá)
 ├── prebuilt/           # Bản dựng sẵn: stepper_ip_design_wrapper.bit, .xsa và stepper_application.elf
 ├── scripts/            # Script Tcl xuất Block Design (stepper_ip_design.tcl)
@@ -24,7 +24,7 @@ Dieu_khien_dong_co-buoc_fullhalf_step/
 └── README.md           # Tài liệu giới thiệu, đấu nối và kết quả thực nghiệm
 ```
 
-* Báo cáo PDF chi tiết sẽ được bổ sung vào thư mục `docs/` sau.
+* **Báo cáo chi tiết:** [Mở báo cáo PDF](docs/Dieu_khien_dong_co-buoc_fullhalf_step.pdf) | [Mã nguồn LaTeX (`.zip`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip)
 * Mã nguồn chính phía MicroBlaze là `sw/stepper_application/src/test_10TH_stepper.c` (đã loại bỏ file test phụ để tránh trùng hàm `main()`).
 
 ---
@@ -121,94 +121,58 @@ Chương trình `test_10TH_stepper.c` giao tiếp qua **Vitis Serial Terminal** 
 
 * **TC1 — Đọc/ghi thanh ghi AXI4-Lite:** Kiểm tra đọc/ghi các thanh ghi cấu hình khi `en = 0`.
 
-
-
 https://github.com/user-attachments/assets/659b96ae-05ab-4b3b-a3d2-6871c3021e76
-
-
 
 * **TC2 — Chuỗi xung LED 5 Hz (`mode=0` vs `mode=1`):** Quan sát thứ tự nháy 4 LED trên module ULN2003A ở chế độ Full-step và Half-step.
 
-
-
 https://github.com/user-attachments/assets/3896331b-42da-4800-b764-025dfc7faaa8
-
-
 
 * **TC3 — Góc quay `mode=0` (`512` / `1024` / `2048` bước):** Kiểm chứng góc quay Full-step, `done = 1` và `step_cnt` khớp số bước mục tiêu.
 
-
-
 https://github.com/user-attachments/assets/46a9068a-25e8-4354-8983-bb3b02037984
-
-
 
 * **TC4 — Góc quay `mode=1` (`1024` / `2048` / `4096` bước):** Kiểm chứng góc quay Half-step tương ứng `90°` / `180°` / `360°`.
 
-
-
 https://github.com/user-attachments/assets/1ee7eabb-9917-4b7c-a610-1daf1f3ac8eb
-
-
 
 * **TC5 — Đảo chiều & quay về vạch 0:** Quay thuận rồi đảo chiều ngược lại trở về vị trí ban đầu.
 
-
-
 https://github.com/user-attachments/assets/2c8812b7-5d49-41dc-8fe2-57c627fc0609
-
-
 
 * **TC6 — Quét tốc độ (`100` / `200` / `500` / `1000 Hz`):** So sánh tốc độ quay theo `speed_div` và khả năng bám bước.
 
-
-
 https://github.com/user-attachments/assets/95745736-7716-400c-821c-1940cdaf06af
-
-
 
 * **TC7 — Chạy liên tục (`cont=1`):** Động cơ quay vượt mốc `target_steps` cho tới khi người dùng ra lệnh dừng.
 
-
-
 https://github.com/user-attachments/assets/067d4f93-491d-4f60-9578-9cc481f01741
-
-
 
 * **TC8 — Dừng giữa chừng (`abort`):** Ngắt `en = 0` khi động cơ đang chạy, kiểm chứng động cơ dừng và ngắt cuộn dây tức thời.
 
-
-
 https://github.com/user-attachments/assets/f04352e5-5b5b-43d4-bdac-6f3a2c451d60
-
-
 
 * **TC9 — Trường hợp biên (`steps=0`, reset `done`):** Kiểm tra xử lý biên `target_steps = 0` và xóa cờ giữa hai lần chạy.
 
-
-
 https://github.com/user-attachments/assets/fc6c48a7-ac08-4ccf-9dbc-db4c7e31d510
-
-
 
 * **TC10 — Độ bền 5 chu kỳ thuận–ngược:** Kiểm tra hoạt động ổn định liên tiếp qua 5 chu kỳ đảo chiều.
 
-
-
-
-
-
 https://github.com/user-attachments/assets/7a770462-f3d8-4065-ab76-760b8091d9db
-
-
-
-
 
 ![Log thực nghiệm trên Vitis Serial Terminal](docs/images/uart_terminal_tc.jpg)
 
 ---
 
+## 6. Báo cáo chi tiết & Mã nguồn LaTeX
 
+Toàn bộ tài liệu trình bày thiết kế, mô phỏng và thực nghiệm được lưu trong thư mục `docs/`:
+
+| Tài liệu | Định dạng | Liên kết |
+| :--- | :---: | :--- |
+| Báo cáo đồ án đầy đủ | PDF | [Mở báo cáo (`Dieu_khien_dong_co-buoc_fullhalf_step.pdf`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step.pdf) |
+| Mã nguồn biên soạn báo cáo | LaTeX (`.zip`) | [Tải mã nguồn (`Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip) |
+
+---
 
 ## 7. Xử lý lỗi kỹ thuật (Troubleshooting)
 
