@@ -169,7 +169,7 @@ Toàn bộ tài liệu trình bày thiết kế, mô phỏng và thực nghiệm
 
 | Tài liệu | Định dạng | Liên kết |
 | :--- | :---: | :--- |
-| Báo cáo đồ án đầy đủ | PDF | [Mở báo cáo (`Dieu_khien_dong_co-buoc_fullhalf_step.pdf`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step.pdf) |
+| Báo cáo đồ án đầy đủ | PDF | [Mở báo cáo (`Dieu_khien_dong_co-buoc_fullhalf_step.pdf`)](docs/Dieu_khien_dong_co_buoc_fullhalf_step.pdf) |
 | Mã nguồn biên soạn báo cáo | LaTeX (`.zip`) | [Tải mã nguồn (`Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip`)](docs/Dieu_khien_dong_co-buoc_fullhalf_step_LaTex.zip) |
 
 ---
